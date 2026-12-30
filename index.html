@@ -60,7 +60,7 @@ dialog{border:0;padding:0;background:#101014;color:#fff;width:100vw;height:100dv
 #Vh .bto{position:absolute;inset:84px max(20px,4vw) 116px;display:grid;grid-template-columns:1.05fr 1.5fr 1.5fr .9fr;grid-template-rows:1fr 1fr;gap:14px}#Vh .bt{position:relative;border-radius:22px;overflow:hidden;padding:0;background:#fff;transition:scale .25s}#Vh .bt:hover{scale:1.02}#Vh .bt.h2{grid-row:span 2}#Vh .bt.w2{grid-column:span 2}#Vh .bt.cr{background:radial-gradient(90% 90% at 70% 15%,#2f7bff,#071a4d)}#Vh .bt.cr img{object-fit:contain;padding:11%}
 #Vh .bt.in img{object-position:72% 50%}#Vh .sun{position:absolute;inset:-60%;background:repeating-conic-gradient(#ff9cc3 0 10deg,#FF7DB0 10deg 20deg);animation:sp 60s linear infinite}@keyframes sp{to{rotate:360deg}}
 /* tarjetas distintas en la variada */
-.va #B .y2 .sr button:last-child{grid-area:1/7/3/8}.va #B .y2 .sr{display:grid;grid-template-columns:repeat(7,1fr);grid-auto-rows:clamp(130px,25svh,230px);gap:14px;overflow:visible}.va #B .y2 .sr button{width:auto;grid-template-rows:1fr}.va #B .y2 .sr button b{display:none}.va #B .y2 .sr u{min-height:0}.va #B .y2 .sr .wi,.va #B .y2 .sr .w{grid-column:span 2}
+.va #B .y2 .sr button:last-child{grid-area:1/7/3/8}.va #B .y2 .sr{display:grid;grid-template-columns:repeat(7,1fr);grid-auto-rows:clamp(130px,25svh,230px);gap:14px;overflow:visible}.va #B .y2 .sr button{width:auto;display:block;position:relative;min-height:100%}.va #B .y2 .sr button u{position:absolute;inset:0;border:2px solid #ffffff38}.va #B .y2 .sr button b{display:none}.va #B .y2 .sr u{min-height:0}.va #B .y2 .sr .wi,.va #B .y2 .sr .w{grid-column:span 2}
 #Vh .ct,#Vh .wd{transform:none;transition:none}
 
 #B .ex{min-height:min(74svh,700px);transition:background-color .5s,color .4s}#B .stk.ex h2{font-size:clamp(44px,5.6vw,88px)}#B .ex header p{font-size:18px}#B .exb{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:stretch}
@@ -88,7 +88,7 @@ dialog{border:0;padding:0;background:#101014;color:#fff;width:100vw;height:100dv
 #B .he .im{top:43%}
 #Vh .wall{width:150vw;right:-30vw;top:58%;height:120svh}#Vh .side{top:78px;translate:none;font-size:23vw}#Vh .full::after{background:linear-gradient(180deg,#c8101ff2,#c8101f8c 40%,#c8101f40)}#Vh .strip{left:14px;right:14px;top:47%;justify-content:center;gap:10px}#Vh .strip button{width:29vw}
 #Vh .bto{inset:74px 14px 200px;grid-template-columns:1fr 1fr;grid-template-rows:repeat(4,1fr);gap:10px}#Vh .bt{border-radius:16px}#Vh .bt.h2{grid-row:auto}
-.va #B .y2 .sr{grid-template-columns:1fr 1fr;grid-auto-rows:30vw;gap:10px}#B .stk .deco{display:none}
+.va #B .y2 .sr{grid-template-columns:1fr 1fr;grid-auto-rows:30vw;gap:10px;grid-auto-flow:dense}.va #B .y2 .sr button:first-child{grid-column:span 2}.va #B .y2 .sr button:first-child img{padding:16px}#B .stk .deco{display:none}
 #B .he .ag{height:58svh;bottom:9svh}
 #B .he .ph{height:41svh;top:49%}#B .he .ph[data-g]{height:auto!important;width:96vw}
 #Vh .im{width:80vw!important}#Vh .im:nth-of-type(1){--x:-4%!important;--y:-38%!important;top:52%}#Vh .im:nth-of-type(2){--x:4%!important;--y:52%!important;top:52%}#Vh .sl[data-k="4"] .fl{bottom:auto!important;top:61%!important}#Vh .sl[data-k="4"] .fl:last-child{top:22%!important}#Vh .sl[data-k="3"] .fl{bottom:auto!important;top:26%;right:4%!important}
@@ -174,7 +174,7 @@ const W=[wd(0),
 wd(4),wd(5)];
 const all=[...M,...R.filter(x=>x[0]!=='fenix-cine'),...Y,...S],mb=x=>vv(x[0],x[0]==='yataco'?'w':''),r1=all.filter((_,i)=>i%2),r2=all.filter((_,i)=>!(i%2));
 const st=(n,t,c,i,p,b,k='',deco='')=>`<section class="stk ${k}" style="--n:${n};--c:${c};--i:${i}"><header><h2>${t}</h2>${deco}<p>${p}</p></header><div class="sr">${b}</div></section>`;
-const vb=(e,w='')=>`<button data-v="${e[0]}" class="${w}"><u>${vid(e[0])}</u><b data-en="${e[2]}">${e[1]}</b></button>`,gb=(e,c='gg',w='')=>`<button data-g="${e[1]}" class="${w}"><u class="${c}"><img src="g/${e[1]}.webp" alt="" loading="lazy"></u><b ${e[2]?`data-en="${e[2]}"`:''}>${e[0]}</b></button>`;
+const vb=(e,w='')=>`<button data-v="${e[0]}" class="${w}"><u>${vid(e[0])}</u><b data-en="${e[2]}">${e[1]}</b></button>`,gb=(e,c='gg',w='')=>`<button data-g="${e[1]}" class="${w}"><u class="${c}"><img src="g/${e[1]}.webp" alt="" loading="${/^ya-/.test(e[1])?'eager':'lazy'}"></u><b ${e[2]?`data-en="${e[2]}"`:''}>${e[0]}</b></button>`;
 const yb=k=>{const e=YI.find(x=>x[1]===k);return gb(e,/cromo/.test(k)?'cr':'st',/intro|talleres|portada/.test(k)?'wi':'sq')};
 const gt=(n,c,f,ks,sk)=>`<div class="gt ${c}"><div class="gs">${ks.map((k,i)=>`<button data-g="${k}" aria-label="${nm(k)}" style="--r:${[-5,4,-3,5][i]}deg"><img src="g/${k}.webp" alt="" loading="lazy" draggable="false"></button>`).join('')}</div><b class="gl">${n}</b>${sk.map(([k,css])=>`<img class="gk" data-drag src="g/stk-${k}.webp" alt="" loading="lazy" draggable="false" style="${css}">`).join('')}</div>`;
 const gsec=(cls,n,p,b)=>`<section class="gc ${cls}"><header><h2>Goods</h2><div><b class="d">${T('Colección '+n,'Collection '+n)}</b><p>${p}</p></div></header><div class="gg2">${b}</div></section>`;
